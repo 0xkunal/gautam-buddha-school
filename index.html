@@ -679,21 +679,28 @@
                     <p class="text-sm text-slate-500 mb-6">Fill in the details below and our admission desk will connect with you promptly.</p>
 
                     <form id="enquiryForm" class="space-y-5" novalidate>
+                        <!-- Web3Forms Configuration & Spam Protection -->
+                        <input type="hidden" name="access_key" value="0890e04f-5e65-4fb6-86b5-91e0ea28838c">
+                        <input type="hidden" name="subject" value="New Admission Enquiry - Gautam Buddha School">
+                        <input type="hidden" name="from_name" value="Gautam Buddha School Website">
+                        <input type="hidden" name="Form Source" value="Main Admission Enquiry Form">
+                        <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                             <div>
                                 <label for="parentName" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Parent / Guardian Name *</label>
-                                <input type="text" id="parentName" required placeholder="e.g., Rajesh Kumar" class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-alabaster/60 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldForest/30 focus:border-emeraldForest transition-all">
+                                <input type="text" id="parentName" name="Parent Name" required placeholder="e.g., Rajesh Kumar" class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-alabaster/60 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldForest/30 focus:border-emeraldForest transition-all">
                             </div>
                             <div>
                                 <label for="studentName" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Student Name *</label>
-                                <input type="text" id="studentName" required placeholder="e.g., Aarav Kumar" class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-alabaster/60 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldForest/30 focus:border-emeraldForest transition-all">
+                                <input type="text" id="studentName" name="Student Name" required placeholder="e.g., Aarav Kumar" class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-alabaster/60 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldForest/30 focus:border-emeraldForest transition-all">
                             </div>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                             <div>
                                 <label for="applyingClass" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Class Applying For *</label>
-                                <select id="applyingClass" required class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-alabaster/60 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldForest/30 focus:border-emeraldForest transition-all">
+                                <select id="applyingClass" name="Class Applying For" required class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-alabaster/60 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldForest/30 focus:border-emeraldForest transition-all">
                                     <option value="">Select Class</option>
                                     <option value="Nursery / Pre-Primary">Nursery / Pre-Primary</option>
                                     <option value="LKG / UKG">LKG / UKG</option>
@@ -703,13 +710,13 @@
                             </div>
                             <div>
                                 <label for="phoneNumber" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Phone Number *</label>
-                                <input type="tel" id="phoneNumber" required placeholder="+91 98765 43210" class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-alabaster/60 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldForest/30 focus:border-emeraldForest transition-all">
+                                <input type="tel" id="phoneNumber" name="Phone Number" required placeholder="+91 98765 43210" class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-alabaster/60 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldForest/30 focus:border-emeraldForest transition-all">
                             </div>
                         </div>
 
                         <div>
                             <label for="enquiryMessage" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Message (Optional)</label>
-                            <textarea id="enquiryMessage" rows="3" placeholder="Any specific questions regarding admission, timings, or facilities..." class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-alabaster/60 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldForest/30 focus:border-emeraldForest transition-all"></textarea>
+                            <textarea id="enquiryMessage" name="Message" rows="3" placeholder="Any specific questions regarding admission, timings, or facilities..." class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-alabaster/60 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldForest/30 focus:border-emeraldForest transition-all"></textarea>
                         </div>
 
                         <!-- Validation Error Banner -->
@@ -720,15 +727,15 @@
                             <div class="flex items-start gap-3">
                                 <svg class="w-5 h-5 text-emeraldForest shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                                 <div>
-                                    <p class="font-bold">Enquiry Recorded Successfully!</p>
-                                    <p class="text-xs text-emerald-800/90 mt-1">Thank you for contacting Gautam Buddha School. You can also send these details directly via WhatsApp for an immediate response.</p>
+                                    <p class="font-bold">Enquiry Sent Successfully!</p>
+                                    <p class="text-xs text-emerald-800/90 mt-1">Thank you for contacting Gautam Buddha School. Our admission desk has received your details and will reach out shortly.</p>
                                 </div>
                             </div>
                         </div>
 
                         <!-- Action Buttons -->
                         <div class="flex flex-col sm:flex-row gap-3 pt-2">
-                            <button type="submit" class="flex-1 bg-emeraldForest hover:bg-emeraldDeep text-white font-semibold py-3.5 px-6 rounded-xl shadow-sm transition-all duration-300 flex items-center justify-center gap-2">
+                            <button id="enquirySubmitBtn" type="submit" class="flex-1 bg-emeraldForest hover:bg-emeraldDeep disabled:opacity-70 disabled:cursor-not-allowed text-white font-semibold py-3.5 px-6 rounded-xl shadow-sm transition-all duration-300 flex items-center justify-center gap-2">
                                 <span>Submit Enquiry</span>
                                 <svg class="w-4 h-4 text-goldBright" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5"/></svg>
                             </button>
@@ -790,30 +797,26 @@
 
     <!-- =========================================================
          ADMISSION QUICK-APPLY MODAL
-    ========================================================== -->
-    <div id="applyModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-emeraldDeep/70 backdrop-blur-sm">
-        <div class="bg-white rounded-3xl max-w-lg w-full p-7 sm:p-9 shadow-2xl border border-stone-200 relative">
-            <button type="button" onclick="closeApplyModal()" aria-label="Close modal" class="absolute top-5 right-5 p-2 rounded-full text-slate-400 hover:text-emeraldDeep hover:bg-stone-100 transition-colors">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-            </button>
+            <form id="modalApplyForm" class="space-y-4" novalidate>
+                <!-- Web3Forms Configuration & Spam Protection -->
+                <input type="hidden" name="access_key" value="0890e04f-5e65-4fb6-86b5-91e0ea28838c">
+                <input type="hidden" name="subject" value="Quick Admission Callback Request - Gautam Buddha School">
+                <input type="hidden" name="from_name" value="Gautam Buddha School Website">
+                <input type="hidden" name="Form Source" value="Quick Apply Modal">
+                <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
 
-            <span class="text-xs font-bold uppercase tracking-widest text-goldAntique">Session 2026–2027</span>
-            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-emeraldDeep mt-1 mb-2">Quick Admission Request</h3>
-            <p class="text-sm text-slate-500 mb-6">Leave your details and our campus office will call you back to schedule a visit.</p>
-
-            <form id="modalApplyForm" class="space-y-4">
                 <div>
                     <label for="modalParent" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Parent Name *</label>
-                    <input type="text" id="modalParent" required placeholder="Enter parent/guardian name" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldForest/30 focus:border-emeraldForest">
+                    <input type="text" id="modalParent" name="Parent Name" required placeholder="Enter parent/guardian name" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldForest/30 focus:border-emeraldForest">
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label for="modalStudent" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Student Name *</label>
-                        <input type="text" id="modalStudent" required placeholder="Student's name" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldForest/30 focus:border-emeraldForest">
+                        <input type="text" id="modalStudent" name="Student Name" required placeholder="Student's name" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldForest/30 focus:border-emeraldForest">
                     </div>
                     <div>
                         <label for="modalClass" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Class *</label>
-                        <select id="modalClass" required class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldForest/30 focus:border-emeraldForest">
+                        <select id="modalClass" name="Class Applying For" required class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldForest/30 focus:border-emeraldForest">
                             <option value="">Select</option>
                             <option value="Nursery / Pre-Primary">Nursery / Pre-Primary</option>
                             <option value="LKG / UKG">LKG / UKG</option>
@@ -824,15 +827,19 @@
                 </div>
                 <div>
                     <label for="modalPhone" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Mobile Number *</label>
-                    <input type="tel" id="modalPhone" required placeholder="+91 98765 43210" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldForest/30 focus:border-emeraldForest">
+                    <input type="tel" id="modalPhone" name="Mobile Number" required placeholder="+91 98765 43210" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldForest/30 focus:border-emeraldForest">
                 </div>
 
+                <!-- Modal Error Banner -->
+                <div id="modalError" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium"></div>
+
+                <!-- Modal Success Banner -->
                 <div id="modalSuccess" class="hidden p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emeraldForest text-xs font-semibold">
-                    Thank you! Your admission callback request has been noted. Our Pakribarawan office will reach out shortly.
+                    Thank you! Your admission callback request has been sent. Our Pakribarawan office will reach out shortly.
                 </div>
 
-                <button type="submit" class="w-full bg-emeraldForest hover:bg-emeraldDeep text-white font-semibold py-3.5 rounded-xl shadow-sm transition-colors">
-                    Request Admission Callback
+                <button id="modalSubmitBtn" type="submit" class="w-full bg-emeraldForest hover:bg-emeraldDeep disabled:opacity-70 disabled:cursor-not-allowed text-white font-semibold py-3.5 rounded-xl shadow-sm transition-colors flex items-center justify-center gap-2">
+                    <span>Request Admission Callback</span>
                 </button>
             </form>
         </div>
@@ -847,6 +854,11 @@
          VANILLA JAVASCRIPT: INTERACTIONS & ANIMATIONS
     ========================================================== -->
     <script>
+        /* ---------------------------------------------------------
+           SCHOOL CONTACT CONFIGURATION
+        ---------------------------------------------------------- */
+        const SCHOOL_WHATSAPP_NUMBER = '919876543210'; // Replace with real 10-digit WhatsApp number after 91
+
         /* ---------------------------------------------------------
            1. MOBILE NAVIGATION DRAWER
         ---------------------------------------------------------- */
@@ -880,122 +892,16 @@
         mobileNavLinks.forEach(link => link.addEventListener('click', closeMobileDrawer));
 
         /* ---------------------------------------------------------
-           2. ACADEMIC WINGS TABBED SWITCHER
-        ---------------------------------------------------------- */
-        const academicData = {
-            foundational: {
-                tag: 'Ages 3 – 6 Years · Nursery to UKG',
-                title: 'Foundational & Pre-Primary Wing',
-                description: 'A joyful, activity-based introduction to school life that nurtures curiosity, phonics, early numeracy, and social confidence in a warm, caring classroom.',
-                highlights: [
-                    'Play-way & storytelling pedagogy',
-                    'Early English & Hindi language readiness',
-                    'Fine motor skills, art & sensory activities',
-                    'Good habits, sharing, and gentle discipline'
-                ]
-            },
-            primary: {
-                tag: 'Classes 1 to 5',
-                title: 'Primary Wing',
-                description: 'Building strong core fundamentals across Mathematics, English, Hindi, Environmental Studies, and basic Computer Literacy with regular notebook monitoring.',
-                highlights: [
-                    'Strong reading, writing & comprehension focus',
-                    'Conceptual Mathematics & logical thinking',
-                    'Hands-on introduction to the Computer Lab',
-                    'Regular assessments & parent feedback loops'
-                ]
-            },
-            middle: {
-                tag: 'Classes 6 to 8',
-                title: 'Middle Wing',
-                description: 'Preparing young learners for higher secondary success through structured Science, Mathematics, Social Studies, and practical digital skills.',
-                highlights: [
-                    'Analytical problem-solving & scientific inquiry',
-                    'Structured exam preparation & study discipline',
-                    'Practical computer applications & digital fluency',
-                    'Leadership, public speaking & moral values'
-                ]
-            },
-            cocurricular: {
-                tag: 'All Classes · Beyond Textbooks',
-                title: 'Holistic Co-Curriculars',
-                description: 'True growth extends beyond the classroom. We encourage every student to participate in sports, cultural celebrations, debates, and creative arts.',
-                highlights: [
-                    'Annual Sports Day & daily physical fitness',
-                    'Cultural programs, music & national celebrations',
-                    'Drawing, essay writing & quiz competitions',
-                    'Morning assemblies instilling values & confidence'
-                ]
-            }
-        };
-
-        const tabButtons = document.querySelectorAll('.academic-tab');
-        const tabContentEl = document.getElementById('academicTabContent');
-
-        function renderAcademicTab(key) {
-            const data = academicData[key];
-            if (!data) return;
-
-            tabContentEl.innerHTML = `
-                <div class="tab-panel grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                    <div class="lg:col-span-7">
-                        <span class="inline-block text-xs font-bold uppercase tracking-widest text-goldAntique bg-amber-50 border border-amber-200/70 px-3.5 py-1 rounded-full mb-4">${data.tag}</span>
-                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-emeraldDeep mb-4">${data.title}</h3>
-                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">${data.description}</p>
-                    </div>
-                    <div class="lg:col-span-5 bg-white p-6 rounded-2xl border border-stone-200/80 shadow-sm">
-                        <h4 class="text-xs font-bold uppercase tracking-widest text-emeraldForest mb-4">Key Learning Outcomes</h4>
-                        <ul class="space-y-3">
-                            ${data.highlights.map(item => `
-                                <li class="flex items-start gap-3 text-sm text-slate-700">
-                                    <svg class="w-5 h-5 text-goldAntique shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                                    <span>${item}</span>
-                                </li>
-                            `).join('')}
-                        </ul>
-                    </div>
-                </div>
-            `;
-        }
-
-        tabButtons.forEach(btn => {
-            btn.addEventListener('click', () => {
-                tabButtons.forEach(b => {
-                    b.setAttribute('aria-selected', 'false');
-                    b.classList.remove('bg-emeraldForest', 'text-white', 'shadow-sm');
-                    b.classList.add('bg-stone-100', 'text-slate-600');
-                });
-                btn.setAttribute('aria-selected', 'true');
-                btn.classList.remove('bg-stone-100', 'text-slate-600');
-                btn.classList.add('bg-emeraldForest', 'text-white', 'shadow-sm');
-                renderAcademicTab(btn.dataset.tab);
-            });
-        });
-
-        // Initialize default tab
-        renderAcademicTab('foundational');
-
-        /* ---------------------------------------------------------
-           3. FAQ ACCORDION
-        ---------------------------------------------------------- */
-        const faqItems = document.querySelectorAll('.faq-item');
-        faqItems.forEach(item => {
-            const trigger = item.querySelector('.faq-trigger');
-            trigger.addEventListener('click', () => {
-                const isOpen = item.classList.contains('open');
-                faqItems.forEach(i => i.classList.remove('open'));
-                if (!isOpen) item.classList.add('open');
-            });
-        });
-
-        /* ---------------------------------------------------------
-           4. ADMISSION ENQUIRY FORM & WHATSAPP INTEGRATION
+           4. ADMISSION ENQUIRY FORM (WEB3FORMS + WHATSAPP)
         ---------------------------------------------------------- */
         const enquiryForm = document.getElementById('enquiryForm');
+        const enquirySubmitBtn = document.getElementById('enquirySubmitBtn');
         const formError = document.getElementById('formError');
         const formSuccess = document.getElementById('formSuccess');
 
-        enquiryForm.addEventListener('submit', (e) => {
+        const spinnerSvg = `<svg class="animate-spin h-4 w-4 text-goldBright" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>`;
+
+        enquiryForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             formError.classList.add('hidden');
             formSuccess.classList.add('hidden');
@@ -1011,7 +917,32 @@
                 return;
             }
 
-            formSuccess.classList.remove('hidden');
+            const originalBtnHtml = enquirySubmitBtn.innerHTML;
+            enquirySubmitBtn.disabled = true;
+            enquirySubmitBtn.innerHTML = `${spinnerSvg}<span>Sending Enquiry...</span>`;
+
+            try {
+                const formData = new FormData(enquiryForm);
+                const response = await fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await response.json();
+
+                if (data.success) {
+                    formSuccess.classList.remove('hidden');
+                    enquiryForm.reset();
+                } else {
+                    formError.textContent = data.message || 'Unable to send enquiry right now. Please try again or use the WhatsApp button.';
+                    formError.classList.remove('hidden');
+                }
+            } catch (error) {
+                formError.textContent = 'Network error. Please check your internet connection and try again, or send via WhatsApp.';
+                formError.classList.remove('hidden');
+            } finally {
+                enquirySubmitBtn.disabled = false;
+                enquirySubmitBtn.innerHTML = originalBtnHtml;
+            }
         });
 
         function sendViaWhatsApp() {
@@ -1023,14 +954,16 @@
 
             const text = `Hello Gautam Buddha School,%0A*Admission Enquiry (2026-27)*%0A• Parent Name: ${encodeURIComponent(parentName)}%0A• Student Name: ${encodeURIComponent(studentName)}%0A• Class Applying For: ${encodeURIComponent(applyingClass)}%0A• Phone: ${encodeURIComponent(phoneNumber)}${message ? `%0A• Message: ${encodeURIComponent(message)}` : ''}`;
 
-            window.open(`https://wa.me/919876543210?text=${text}`, '_blank', 'noopener,noreferrer');
+            window.open(`https://wa.me/${SCHOOL_WHATSAPP_NUMBER}?text=${text}`, '_blank', 'noopener,noreferrer');
         }
 
         /* ---------------------------------------------------------
-           5. QUICK-APPLY MODAL
+           5. QUICK-APPLY MODAL (WEB3FORMS)
         ---------------------------------------------------------- */
         const applyModal = document.getElementById('applyModal');
         const modalApplyForm = document.getElementById('modalApplyForm');
+        const modalSubmitBtn = document.getElementById('modalSubmitBtn');
+        const modalError = document.getElementById('modalError');
         const modalSuccess = document.getElementById('modalSuccess');
 
         function openApplyModal() {
@@ -1043,6 +976,7 @@
             applyModal.classList.add('hidden');
             applyModal.classList.remove('flex');
             document.body.style.overflow = '';
+            modalError.classList.add('hidden');
             modalSuccess.classList.add('hidden');
         }
 
@@ -1050,10 +984,56 @@
             if (e.target === applyModal) closeApplyModal();
         });
 
-        modalApplyForm.addEventListener('submit', (e) => {
+        // Close modal or mobile drawer with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (!applyModal.classList.contains('hidden')) closeApplyModal();
+                if (!mobileDrawerBackdrop.classList.contains('hidden')) closeMobileDrawer();
+            }
+        });
+
+        modalApplyForm.addEventListener('submit', async (e) => {
             e.preventDefault();
-            modalSuccess.classList.remove('hidden');
-            modalApplyForm.reset();
+            modalError.classList.add('hidden');
+            modalSuccess.classList.add('hidden');
+
+            const modalParent = document.getElementById('modalParent').value.trim();
+            const modalStudent = document.getElementById('modalStudent').value.trim();
+            const modalClass = document.getElementById('modalClass').value.trim();
+            const modalPhone = document.getElementById('modalPhone').value.trim();
+
+            if (!modalParent || !modalStudent || !modalClass || !modalPhone) {
+                modalError.textContent = 'Please fill in all required fields before submitting.';
+                modalError.classList.remove('hidden');
+                return;
+            }
+
+            const originalBtnHtml = modalSubmitBtn.innerHTML;
+            modalSubmitBtn.disabled = true;
+            modalSubmitBtn.innerHTML = `${spinnerSvg}<span>Sending Request...</span>`;
+
+            try {
+                const formData = new FormData(modalApplyForm);
+                const response = await fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await response.json();
+
+                if (data.success) {
+                    modalSuccess.classList.remove('hidden');
+                    modalApplyForm.reset();
+                } else {
+                    modalError.textContent = data.message || 'Unable to send request right now. Please try again.';
+                    modalError.classList.remove('hidden');
+                }
+            } catch (error) {
+                modalError.textContent = 'Network error. Please check your connection and try again.';
+                modalError.classList.remove('hidden');
+            } finally {
+                modalSubmitBtn.disabled = false;
+                modalSubmitBtn.innerHTML = originalBtnHtml;
+            }
         });
 
         /* ---------------------------------------------------------
