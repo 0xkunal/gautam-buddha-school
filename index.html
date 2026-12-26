@@ -4,150 +4,1081 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gautam Buddha School | Pakribarawan, Bihar</title>
+    <meta name="description" content="Gautam Buddha School, Pakribarawan, Nawada District, Bihar — Run by Megha Educational and Social Welfare Trust. Empowering minds and shaping futures through quality education and strong moral values.">
+
+    <!-- Google Fonts: Playfair Display (Editorial Serif) & Plus Jakarta Sans (Modern Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
+
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        emeraldDeep: '#042f2e',
+                        emeraldForest: '#064e3b',
+                        alabaster: '#faf9f6',
+                        goldAntique: '#c9a227',
+                        goldBright: '#d4af37',
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(4, 47, 46, 0.08)',
+                        'elevated': '0 20px 50px -12px rgba(4, 47, 46, 0.14)',
+                        'gold': '0 10px 25px -5px rgba(201, 162, 39, 0.28)',
+                    }
+                }
+            }
+        }
+    </script>
+
     <style>
-        /* Continuous Scrolling Ticker Animation */
-        @keyframes marquee {
-            0% { transform: translateX(100%); }
-            100% { transform: translateX(-100%); }
+        /* Base styling */
+        body {
+            background-color: #faf9f6;
+            color: #1e293b;
+            overflow-x: hidden;
         }
-        .animate-marquee {
-            display: inline-block;
-            white-space: nowrap;
-            animation: marquee 20s linear infinite;
+
+        /* Hero Background with local school.jfif + rich emerald radial fallback */
+        .hero-bg {
+            background-image: url('school.jfif'), radial-gradient(circle at 20% 30%, #0f4c3a 0%, #052e23 55%, #021a14 100%);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
         }
-        /* Pauses the scroll when user hovers over it */
-        .animate-marquee:hover {
+
+        /* Subtle Architectural Grid Overlay for Hero */
+        .architectural-grid {
+            background-image: 
+                linear-gradient(to right, rgba(212, 175, 55, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(212, 175, 55, 0.06) 1px, transparent 1px);
+            background-size: 48px 48px;
+        }
+
+        /* Seamless Marquee Ticker */
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marqueeScroll 32s linear infinite;
+        }
+        .marquee-track:hover {
             animation-play-state: paused;
         }
-        
-        /* Fade-in Animation for Hero Content */
-        .fade-in-up {
-            animation: fadeInUp 1.5s ease-out forwards;
+
+        /* Scroll-Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(30px); }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Tab Panel Transition */
+        .tab-panel {
+            animation: fadeSlide 0.4s ease-out forwards;
+        }
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Accordion Smooth Transition */
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease, padding 0.35s ease;
+        }
+        .faq-item.open .faq-content {
+            max-height: 300px;
+        }
+        .faq-item.open .faq-chevron {
+            transform: rotate(180deg);
         }
     </style>
 </head>
-<body class="bg-gray-50 text-gray-800 font-sans">
+<body class="font-sans antialiased selection:bg-emeraldForest selection:text-white">
 
-    <div class="bg-green-900 text-white text-center py-2 text-xs md:text-sm font-medium px-4 tracking-wide">
-        Run by: Megha Educational and Social Welfare Trust
-    </div>
-
-    <nav class="bg-white/90 backdrop-blur-md shadow-md p-4 sticky top-0 z-50 border-b border-gray-200">
-        <div class="max-w-6xl mx-auto flex justify-between items-center">
-            
-            <div class="flex items-center space-x-3">
-                <img src="logo.jfif" alt="School Logo" class="h-12 md:h-16 rounded-md object-contain">
-                <h1 class="text-xl md:text-2xl font-extrabold text-green-700 tracking-tight hidden sm:block">Gautam Buddha School</h1>
+    <!-- =========================================================
+         1. TOP INSTITUTIONAL BAR
+    ========================================================== -->
+    <div class="bg-emeraldDeep text-emerald-100/90 text-xs sm:text-sm border-b border-emerald-800/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div class="flex items-center gap-2 text-center sm:text-left">
+                <span class="inline-block w-1.5 h-1.5 rounded-full bg-goldBright shrink-0"></span>
+                <span class="tracking-wide font-medium">Run by: <strong class="text-white font-semibold">Megha Educational and Social Welfare Trust</strong></span>
             </div>
-
-            <ul class="hidden md:flex space-x-8 text-gray-700 font-semibold">
-                <li><a href="#home" class="hover:text-green-600 transition duration-300">Home</a></li>
-                <li><a href="#about" class="hover:text-green-600 transition duration-300">About Us</a></li>
-                <li><a href="#facilities" class="hover:text-green-600 transition duration-300">Facilities</a></li>
-                <li><a href="#contact" class="hover:text-green-600 transition duration-300">Contact</a></li>
-            </ul>
-        </div>
-    </nav>
-
-    <div class="bg-green-100 border-b border-green-200 overflow-hidden flex items-center py-2 shadow-inner">
-        <div class="font-bold text-green-800 px-4 whitespace-nowrap bg-green-100 z-10 border-r border-green-300">
-            📢 Latest Updates
-        </div>
-        <div class="w-full overflow-hidden relative">
-            <div class="animate-marquee text-green-800 font-medium text-sm">
-                <span class="mx-8">🌟 Admissions Open for Academic Session 2026-2027! Please visit the campus office.</span>
-                <span class="mx-8">|</span>
-                <span class="mx-8">🏆 Annual Sports Day timings to be announced soon.</span>
-                <span class="mx-8">|</span>
-                <span class="mx-8">📅 Regular school timings are active. Parents are requested to check notebooks daily.</span>
+            <div class="flex items-center gap-4 sm:gap-6 text-xs text-emerald-100/80">
+                <a href="tel:+919876543210" class="flex items-center gap-1.5 hover:text-goldBright transition-colors">
+                    <svg class="w-3.5 h-3.5 text-goldBright" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+                    <span>+91 98765 43210</span>
+                </a>
+                <span class="hidden sm:inline text-emerald-700">|</span>
+                <span class="flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5 text-goldBright" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+                    <span>Pakribarawan, Bihar</span>
+                </span>
             </div>
         </div>
     </div>
 
-    <section id="home" class="relative w-full h-[600px] md:h-[700px] bg-cover bg-center bg-fixed flex items-center justify-center" style="background-image: url('school.jfif');">
-        <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black/80"></div>
-        
-        <div class="relative z-10 max-w-4xl mx-auto text-center px-4 fade-in-up">
-            <span class="text-white font-extrabold uppercase tracking-widest text-xs md:text-sm bg-green-800 px-6 py-2 rounded-full mb-6 inline-block shadow-[0_4px_14px_rgba(0,0,0,0.7)] border border-green-400">🌟 New Session Starting Soon</span>
-            
-            <h2 class="text-5xl md:text-7xl font-extrabold text-white mt-4 mb-6 drop-shadow-2xl leading-tight">Empowering Minds, <br><span class="text-green-400">Shaping Futures</span></h2>
-            <p class="text-lg md:text-2xl text-gray-200 mb-10 drop-shadow-md font-light">Providing quality education, modern skills, and strong moral values to the children of Pakribarawan.</p>
-            <a href="#contact" class="bg-green-600 text-white px-10 py-4 rounded-full font-bold text-lg hover:bg-green-500 hover:scale-105 transition transform duration-300 inline-block shadow-[0_10px_20px_rgba(22,163,74,0.3)]">Contact For Admission</a>
+    <!-- =========================================================
+         2. STICKY GLASSMORPHIC NAVBAR
+    ========================================================== -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-lg border-b border-stone-200/80 shadow-sm transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                
+                <!-- Brand / Logo -->
+                <a href="#home" class="flex items-center gap-3.5 group">
+                    <div class="relative shrink-0">
+                        <!-- Real local logo.jfif with automatic SVG crest fallback -->
+                        <img src="logo.jfif" alt="Gautam Buddha School Logo" class="h-12 w-12 sm:h-14 sm:w-14 rounded-xl object-contain bg-white border border-stone-200 p-0.5 shadow-sm" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                        <!-- Elegant SVG Crest Fallback -->
+                        <div class="hidden h-12 w-12 sm:h-14 sm:w-14 rounded-xl bg-gradient-to-br from-emeraldForest to-emeraldDeep border border-goldAntique/60 flex items-center justify-center shadow-sm">
+                            <svg class="w-8 h-8 text-goldBright" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M20 4L6 10V19C6 27.5 11.9 34.8 20 37C28.1 34.8 34 27.5 34 19V10L20 4Z" stroke="currentColor" stroke-width="1.8" fill="rgba(212,175,55,0.12)"/>
+                                <path d="M13 18.5C15.5 17.5 18 18 20 19.8C22 18 24.5 17.5 27 18.5V25.5C24.5 24.5 22 25 20 26.8C18 25 15.5 24.5 13 25.5V18.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                                <circle cx="20" cy="13" r="2.2" fill="currentColor"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="block font-serif text-lg sm:text-xl font-bold text-emeraldDeep tracking-tight group-hover:text-emeraldForest transition-colors">Gautam Buddha School</span>
+                        <span class="block text-[11px] sm:text-xs font-medium uppercase tracking-widest text-goldAntique">Pakribarawan, Bihar</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-8">
+                    <a href="#home" class="text-sm font-semibold text-slate-700 hover:text-emeraldForest transition-colors">Home</a>
+                    <a href="#about" class="text-sm font-semibold text-slate-700 hover:text-emeraldForest transition-colors">About</a>
+                    <a href="#academics" class="text-sm font-semibold text-slate-700 hover:text-emeraldForest transition-colors">Academics</a>
+                    <a href="#facilities" class="text-sm font-semibold text-slate-700 hover:text-emeraldForest transition-colors">Facilities</a>
+                    <a href="#admissions" class="text-sm font-semibold text-slate-700 hover:text-emeraldForest transition-colors">Admissions</a>
+                    <a href="#contact" class="text-sm font-semibold text-slate-700 hover:text-emeraldForest transition-colors">Contact</a>
+                </nav>
+
+                <!-- Desktop CTA & Mobile Hamburger -->
+                <div class="flex items-center gap-3">
+                    <button type="button" onclick="openApplyModal()" class="hidden sm:inline-flex items-center gap-2 bg-emeraldForest hover:bg-emeraldDeep text-white text-sm font-semibold px-5 py-2.5 rounded-full shadow-sm hover:shadow-md transition-all duration-300 border border-emerald-700">
+                        <span>Apply Now</span>
+                        <svg class="w-4 h-4 text-goldBright" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobileMenuBtn" type="button" aria-label="Open navigation menu" class="lg:hidden p-2.5 rounded-xl text-emeraldDeep hover:bg-stone-100 border border-stone-200 transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileDrawerBackdrop" class="fixed inset-0 z-50 bg-emeraldDeep/60 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300 lg:hidden"></div>
+    <aside id="mobileDrawer" class="fixed top-0 right-0 z-50 h-full w-72 max-w-[85vw] bg-white shadow-2xl transform translate-x-full transition-transform duration-300 ease-out lg:hidden flex flex-col">
+        <div class="p-5 border-b border-stone-200 flex items-center justify-between bg-alabaster">
+            <div>
+                <span class="block font-serif text-lg font-bold text-emeraldDeep">Gautam Buddha School</span>
+                <span class="block text-[11px] uppercase tracking-wider text-goldAntique font-semibold">Navigation</span>
+            </div>
+            <button id="closeDrawerBtn" type="button" aria-label="Close navigation menu" class="p-2 rounded-lg text-slate-500 hover:text-emeraldDeep hover:bg-stone-200/60 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+        </div>
+        <nav class="p-5 flex-1 flex flex-col gap-2 overflow-y-auto">
+            <a href="#home" class="mobile-nav-link px-4 py-3 rounded-xl text-slate-700 font-semibold hover:bg-emerald-50 hover:text-emeraldForest transition-colors">Home</a>
+            <a href="#about" class="mobile-nav-link px-4 py-3 rounded-xl text-slate-700 font-semibold hover:bg-emerald-50 hover:text-emeraldForest transition-colors">About Us</a>
+            <a href="#academics" class="mobile-nav-link px-4 py-3 rounded-xl text-slate-700 font-semibold hover:bg-emerald-50 hover:text-emeraldForest transition-colors">Academics</a>
+            <a href="#facilities" class="mobile-nav-link px-4 py-3 rounded-xl text-slate-700 font-semibold hover:bg-emerald-50 hover:text-emeraldForest transition-colors">Facilities</a>
+            <a href="#admissions" class="mobile-nav-link px-4 py-3 rounded-xl text-slate-700 font-semibold hover:bg-emerald-50 hover:text-emeraldForest transition-colors">Admissions</a>
+            <a href="#contact" class="mobile-nav-link px-4 py-3 rounded-xl text-slate-700 font-semibold hover:bg-emerald-50 hover:text-emeraldForest transition-colors">Contact</a>
+        </nav>
+        <div class="p-5 border-t border-stone-200 bg-alabaster">
+            <button type="button" onclick="closeMobileDrawer(); openApplyModal();" class="w-full bg-emeraldForest hover:bg-emeraldDeep text-white font-semibold py-3 px-4 rounded-xl shadow-sm transition-colors flex items-center justify-center gap-2">
+                <span>Apply for Admission</span>
+                <svg class="w-4 h-4 text-goldBright" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+            </button>
+        </div>
+    </aside>
+
+    <!-- =========================================================
+         3. REFINED ANNOUNCEMENTS TICKER
+    ========================================================== -->
+    <div class="bg-emerald-50/90 border-b border-emerald-200/70 py-2.5 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-4">
+            <div class="shrink-0 inline-flex items-center gap-2 bg-emeraldForest text-white text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full shadow-sm">
+                <svg class="w-3.5 h-3.5 text-goldBright" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.34 15.84c-.688-.06-1.386-.09-2.09-.09H7.5a4.5 4.5 0 110-9h.75c.704 0 1.402-.03 2.09-.09m0 9.18c.253.962.584 1.892.985 2.783.247.55.06 1.21-.463 1.511l-.657.38c-.551.318-1.26.117-1.527-.461a20.845 20.845 0 01-1.44-4.282m3.102.069a18.03 18.03 0 01-.59-4.59c0-1.586.205-3.124.59-4.59m0 9.18a23.848 23.848 0 018.835 2.535M10.34 6.66a23.847 23.847 0 008.835-2.535m0 0A23.74 23.74 0 0018.795 3m.38 1.125a23.91 23.91 0 011.014 5.395m-1.014 8.855c-.118.38-.245.754-.38 1.125m.38-1.125a23.91 23.91 0 001.014-5.395m0-3.46c.495.413.811 1.035.811 1.73 0 .695-.316 1.317-.811 1.73m0-3.46a24.347 24.347 0 010 3.46"/></svg>
+                <span>Latest Updates</span>
+            </div>
+            <div class="overflow-hidden flex-1 relative">
+                <div class="marquee-track text-sm font-medium text-emeraldDeep">
+                    <!-- First copy -->
+                    <div class="flex items-center gap-10 pr-10">
+                        <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-goldAntique"></span> Admissions Open for Academic Session 2026-2027! Please visit the campus office.</span>
+                        <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-goldAntique"></span> Annual Sports Day timings to be announced soon.</span>
+                        <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-goldAntique"></span> Regular school timings are active. Parents are requested to check notebooks daily.</span>
+                    </div>
+                    <!-- Duplicate copy for seamless loop -->
+                    <div class="flex items-center gap-10 pr-10" aria-hidden="true">
+                        <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-goldAntique"></span> Admissions Open for Academic Session 2026-2027! Please visit the campus office.</span>
+                        <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-goldAntique"></span> Annual Sports Day timings to be announced soon.</span>
+                        <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-goldAntique"></span> Regular school timings are active. Parents are requested to check notebooks daily.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         4. CINEMATIC HERO SECTION
+    ========================================================== -->
+    <section id="home" class="relative hero-bg pt-24 pb-36 sm:pt-32 sm:pb-44 lg:pt-36 lg:pb-48 overflow-hidden">
+        <!-- Layered Emerald-Black Gradient Overlay + Architectural Pattern -->
+        <div class="absolute inset-0 bg-gradient-to-b from-emeraldDeep/85 via-emeraldDeep/70 to-emeraldDeep/95"></div>
+        <div class="absolute inset-0 architectural-grid"></div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <!-- Gold-bordered Badge -->
+            <div class="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-emeraldDeep/70 backdrop-blur-md border border-goldBright/60 text-goldBright text-xs sm:text-sm font-semibold uppercase tracking-widest mb-8 shadow-lg">
+                <span class="w-2 h-2 rounded-full bg-goldBright animate-pulse"></span>
+                <span>Admissions Open · 2026–27</span>
+            </div>
+
+            <!-- Editorial Serif Headline -->
+            <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold text-white leading-[1.1] tracking-tight mb-6 drop-shadow-sm">
+                Empowering Minds,<br>
+                <span class="text-goldBright italic font-semibold">Shaping Futures</span>
+            </h1>
+
+            <!-- Refined Subtitle -->
+            <p class="max-w-2xl mx-auto text-base sm:text-lg lg:text-xl text-emerald-50/90 font-light leading-relaxed mb-10">
+                Providing quality education, modern skills, and strong moral values to the children of Pakribarawan.
+            </p>
+
+            <!-- Dual Action Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button type="button" onclick="openApplyModal()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-goldAntique hover:bg-goldBright text-emeraldDeep font-bold px-8 py-4 rounded-full shadow-gold hover:-translate-y-0.5 transition-all duration-300">
+                    <span>Apply for Admission</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+                </button>
+                <a href="#facilities" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white backdrop-blur-md border border-white/30 font-semibold px-8 py-4 rounded-full transition-all duration-300">
+                    <span>Explore Facilities</span>
+                </a>
+            </div>
         </div>
     </section>
 
-    <section id="about" class="py-24 px-4 bg-white">
-        <div class="max-w-4xl mx-auto text-center">
-            <h3 class="text-4xl font-extrabold text-gray-900 mb-6">About Our Institution</h3>
-            <div class="w-24 h-1 bg-green-600 mx-auto mb-8 rounded-full"></div>
-            <p class="text-gray-600 leading-relaxed text-lg md:text-xl mb-6">
-                Gautam Buddha School is a premier educational institution located in Pakribarawan, Bihar. Run under the prestigious <strong class="text-green-800">Megha Educational and Social Welfare Trust</strong>, our school is dedicated to bridging the educational gap in rural communities. We combine academic excellence with holistic development to prepare students for a competitive world.
-            </p>
-            <p class="text-gray-600 leading-relaxed text-lg md:text-xl">
-                We believe that every child deserves a safe, supportive, and stimulating environment to learn and grow. Our focus remains on nurturing local talent and guiding them towards a bright and successful future.
-            </p>
+    <!-- Overlapping 4-Column Institutional Highlights Strip -->
+    <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-20 sm:-mt-24">
+        <div class="bg-white rounded-2xl shadow-elevated border border-stone-200/80 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-stone-200/70 overflow-hidden">
+            <!-- Pillar 1 -->
+            <div class="p-6 sm:p-7 flex items-start gap-4 hover:bg-alabaster transition-colors">
+                <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emeraldForest flex items-center justify-center shrink-0 border border-emerald-100">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342"/></svg>
+                </div>
+                <div>
+                    <h3 class="font-serif font-bold text-emeraldDeep text-base">Holistic Education</h3>
+                    <p class="text-xs text-slate-500 mt-1 leading-relaxed">Balanced academics, arts, and physical growth.</p>
+                </div>
+            </div>
+            <!-- Pillar 2 -->
+            <div class="p-6 sm:p-7 flex items-start gap-4 hover:bg-alabaster transition-colors">
+                <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emeraldForest flex items-center justify-center shrink-0 border border-emerald-100">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/></svg>
+                </div>
+                <div>
+                    <h3 class="font-serif font-bold text-emeraldDeep text-base">Dedicated Faculty</h3>
+                    <p class="text-xs text-slate-500 mt-1 leading-relaxed">Mentors focused on individual student progress.</p>
+                </div>
+            </div>
+            <!-- Pillar 3 -->
+            <div class="p-6 sm:p-7 flex items-start gap-4 hover:bg-alabaster transition-colors">
+                <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emeraldForest flex items-center justify-center shrink-0 border border-emerald-100">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25"/></svg>
+                </div>
+                <div>
+                    <h3 class="font-serif font-bold text-emeraldDeep text-base">Digital Literacy</h3>
+                    <p class="text-xs text-slate-500 mt-1 leading-relaxed">Practical computer skills for a modern future.</p>
+                </div>
+            </div>
+            <!-- Pillar 4 -->
+            <div class="p-6 sm:p-7 flex items-start gap-4 hover:bg-alabaster transition-colors">
+                <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emeraldForest flex items-center justify-center shrink-0 border border-emerald-100">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+                </div>
+                <div>
+                    <h3 class="font-serif font-bold text-emeraldDeep text-base">Character &amp; Values</h3>
+                    <p class="text-xs text-slate-500 mt-1 leading-relaxed">Rooted in discipline, respect, and integrity.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         5. ABOUT & HERITAGE SECTION
+    ========================================================== -->
+    <section id="about" class="py-20 sm:py-28 bg-alabaster">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+                
+                <!-- Left Editorial Story -->
+                <div class="lg:col-span-7 reveal">
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-goldAntique">Our Heritage &amp; Purpose</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-emeraldDeep mt-3 mb-6 leading-tight">
+                        Bridging Excellence &amp; Opportunity in Pakribarawan
+                    </h2>
+                    <div class="w-20 h-1 bg-goldAntique rounded-full mb-8"></div>
+
+                    <p class="text-slate-600 text-base sm:text-lg leading-relaxed mb-5">
+                        Gautam Buddha School is a premier educational institution located in Pakribarawan, Nawada District, Bihar. Run under the prestigious <strong class="text-emeraldForest font-semibold">Megha Educational and Social Welfare Trust</strong>, our school is dedicated to bridging the educational gap in rural communities by combining academic excellence with holistic development.
+                    </p>
+                    <p class="text-slate-600 text-base sm:text-lg leading-relaxed mb-10">
+                        We believe that every child deserves a safe, supportive, and stimulating environment to learn and grow. Our focus remains on nurturing local talent, instilling confidence, and guiding students toward a bright and successful future in a competitive world.
+                    </p>
+
+                    <!-- Vision & Mission Cards -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div class="bg-white p-6 rounded-2xl border border-stone-200/80 shadow-soft">
+                            <div class="w-10 h-10 rounded-lg bg-emerald-50 text-emeraldForest flex items-center justify-center mb-4">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-emeraldDeep mb-2">Our Vision</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">To nurture curious, compassionate, and capable young citizens who lead with knowledge and moral strength.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl border border-stone-200/80 shadow-soft">
+                            <div class="w-10 h-10 rounded-lg bg-amber-50 text-goldAntique flex items-center justify-center mb-4">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18"/></svg>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-emeraldDeep mb-2">Our Mission</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">To deliver accessible, high-standard education, modern digital literacy, and disciplined character-building to every household.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Distinguished Message from the Trust -->
+                <div class="lg:col-span-5 reveal">
+                    <div class="relative bg-emeraldDeep text-white p-8 sm:p-10 rounded-3xl shadow-elevated border border-emerald-800 overflow-hidden">
+                        <div class="absolute top-0 right-0 w-40 h-40 bg-goldBright/10 rounded-full blur-3xl -mr-16 -mt-16"></div>
+                        
+                        <div class="inline-flex items-center gap-2 text-goldBright text-xs font-bold uppercase tracking-widest mb-6">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+                            <span>Message from the Trust</span>
+                        </div>
+
+                        <blockquote class="font-serif text-xl sm:text-2xl italic leading-relaxed text-emerald-50 mb-8">
+                            "True education illuminates both the mind and the heart. Through Gautam Buddha School, our commitment is to ensure that children in Pakribarawan receive the same academic foundation, care, and forward-looking skills as any leading institution."
+                        </blockquote>
+
+                        <div class="pt-6 border-t border-emerald-800/80 flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-goldAntique/20 border border-goldBright/50 flex items-center justify-center text-goldBright font-serif font-bold text-lg">
+                                MT
+                            </div>
+                            <div>
+                                <p class="font-semibold text-white">Megha Educational &amp; Social Welfare Trust</p>
+                                <p class="text-xs text-emerald-200/80 mt-0.5">Governing Body · Pakribarawan, Nawada</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
         </div>
     </section>
 
-    <section id="facilities" class="py-24 px-4 bg-gray-50 border-t border-gray-200">
-        <div class="max-w-6xl mx-auto">
-            <h3 class="text-4xl font-extrabold text-center text-gray-900 mb-4">Our Key Facilities</h3>
-            <div class="w-24 h-1 bg-green-600 mx-auto mb-16 rounded-full"></div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                <div class="bg-white p-8 rounded-2xl shadow-md hover:shadow-2xl hover:-translate-y-3 transition-all duration-300 cursor-pointer border border-gray-100 group">
-                    <div class="w-14 h-14 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-2xl mb-6 group-hover:bg-green-600 group-hover:text-white transition-colors duration-300">👨‍🏫</div>
-                    <h4 class="text-2xl font-bold text-gray-800 mb-3 group-hover:text-green-700 transition-colors">Experienced Faculty</h4>
-                    <p class="text-gray-500 leading-relaxed">Well-qualified and compassionate teachers committed to personal attention for every student.</p>
+    <!-- =========================================================
+         6. ACADEMIC WINGS / PROGRAMS (INTERACTIVE TABS)
+    ========================================================== -->
+    <section id="academics" class="py-20 sm:py-28 bg-white border-y border-stone-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-goldAntique">Academic Framework</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-emeraldDeep mt-3 mb-4">Structured Learning Wings</h2>
+                <p class="text-slate-600 text-base sm:text-lg">Age-appropriate pedagogy designed to build strong conceptual clarity, communication skills, and lifelong curiosity.</p>
+            </div>
+
+            <!-- Interactive Tab Switcher -->
+            <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-10 reveal" role="tablist" aria-label="Academic Wings">
+                <button type="button" role="tab" aria-selected="true" data-tab="foundational" class="academic-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-emeraldForest text-white shadow-sm">
+                    Foundational / Pre-Primary
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-tab="primary" class="academic-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-stone-100 text-slate-600 hover:bg-emerald-50 hover:text-emeraldForest">
+                    Primary Wing
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-tab="middle" class="academic-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-stone-100 text-slate-600 hover:bg-emerald-50 hover:text-emeraldForest">
+                    Middle Wing
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-tab="cocurricular" class="academic-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-stone-100 text-slate-600 hover:bg-emerald-50 hover:text-emeraldForest">
+                    Holistic Co-Curriculars
+                </button>
+            </div>
+
+            <!-- Tab Content Container -->
+            <div id="academicTabContent" class="max-w-5xl mx-auto bg-alabaster rounded-3xl border border-stone-200/80 p-7 sm:p-10 shadow-soft reveal">
+                <!-- Populated dynamically by JavaScript for clean, smooth transitions -->
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         7. CAMPUS FACILITIES (3x2 RESPONSIVE GRID)
+    ========================================================== -->
+    <section id="facilities" class="py-20 sm:py-28 bg-alabaster">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-goldAntique">Campus Infrastructure</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-emeraldDeep mt-3 mb-4">Our Key Facilities</h2>
+                <div class="w-20 h-1 bg-goldAntique mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- Card 1: Experienced Faculty -->
+                <div class="reveal bg-white p-8 rounded-2xl border border-stone-200/80 shadow-soft hover:shadow-elevated hover:-translate-y-1.5 hover:border-goldAntique/50 transition-all duration-300 group">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emeraldForest flex items-center justify-center mb-6 group-hover:bg-emeraldForest group-hover:text-goldBright transition-colors duration-300">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-emeraldDeep mb-3 group-hover:text-emeraldForest transition-colors">Experienced Faculty</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">Well-qualified and compassionate teachers committed to personal attention, clear conceptual guidance, and continuous mentoring for every student.</p>
                 </div>
-                <div class="bg-white p-8 rounded-2xl shadow-md hover:shadow-2xl hover:-translate-y-3 transition-all duration-300 cursor-pointer border border-gray-100 group">
-                    <div class="w-14 h-14 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-2xl mb-6 group-hover:bg-green-600 group-hover:text-white transition-colors duration-300">🏫</div>
-                    <h4 class="text-2xl font-bold text-gray-800 mb-3 group-hover:text-green-700 transition-colors">Smart Classrooms</h4>
-                    <p class="text-gray-500 leading-relaxed">Spacious, well-ventilated, and comfortable classrooms designed for focused learning.</p>
+
+                <!-- Card 2: Smart Classrooms -->
+                <div class="reveal bg-white p-8 rounded-2xl border border-stone-200/80 shadow-soft hover:shadow-elevated hover:-translate-y-1.5 hover:border-goldAntique/50 transition-all duration-300 group">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emeraldForest flex items-center justify-center mb-6 group-hover:bg-emeraldForest group-hover:text-goldBright transition-colors duration-300">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21"/></svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-emeraldDeep mb-3 group-hover:text-emeraldForest transition-colors">Smart Classrooms</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">Spacious, well-ventilated, and comfortable classrooms designed for focused learning, interactive discussions, and healthy posture.</p>
                 </div>
-                <div class="bg-white p-8 rounded-2xl shadow-md hover:shadow-2xl hover:-translate-y-3 transition-all duration-300 cursor-pointer border border-gray-100 group">
-                    <div class="w-14 h-14 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-2xl mb-6 group-hover:bg-green-600 group-hover:text-white transition-colors duration-300">💻</div>
-                    <h4 class="text-2xl font-bold text-gray-800 mb-3 group-hover:text-green-700 transition-colors">Computer Lab</h4>
-                    <p class="text-gray-500 leading-relaxed">Basic digital literacy and practical learning setups to give students a modern edge.</p>
+
+                <!-- Card 3: Computer Lab -->
+                <div class="reveal bg-white p-8 rounded-2xl border border-stone-200/80 shadow-soft hover:shadow-elevated hover:-translate-y-1.5 hover:border-goldAntique/50 transition-all duration-300 group">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emeraldForest flex items-center justify-center mb-6 group-hover:bg-emeraldForest group-hover:text-goldBright transition-colors duration-300">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25"/></svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-emeraldDeep mb-3 group-hover:text-emeraldForest transition-colors">Computer Lab</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">Dedicated digital literacy and practical computer learning setups that equip students with essential technology skills early on.</p>
                 </div>
-                <div class="bg-white p-8 rounded-2xl shadow-md hover:shadow-2xl hover:-translate-y-3 transition-all duration-300 cursor-pointer border border-gray-100 group">
-                    <div class="w-14 h-14 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-2xl mb-6 group-hover:bg-green-600 group-hover:text-white transition-colors duration-300">⚽</div>
-                    <h4 class="text-2xl font-bold text-gray-800 mb-3 group-hover:text-green-700 transition-colors">Sports Ground</h4>
-                    <p class="text-gray-500 leading-relaxed">A big playground and equipment for physical fitness, sports, and cultural growth.</p>
+
+                <!-- Card 4: Sports Ground -->
+                <div class="reveal bg-white p-8 rounded-2xl border border-stone-200/80 shadow-soft hover:shadow-elevated hover:-translate-y-1.5 hover:border-goldAntique/50 transition-all duration-300 group">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emeraldForest flex items-center justify-center mb-6 group-hover:bg-emeraldForest group-hover:text-goldBright transition-colors duration-300">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-.982-3.172M9.497 14.25a7.454 7.454 0 00.981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 007.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M7.73 9.728a6.726 6.726 0 002.748 1.35m8.272-6.842V4.5c0 2.108-.966 3.99-2.48 5.228m2.48-5.492a46.32 46.32 0 012.916.52 6.003 6.003 0 01-5.395 4.972m0 0a6.726 6.726 0 01-2.749 1.35m0 0a6.772 6.772 0 01-3.044 0"/></svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-emeraldDeep mb-3 group-hover:text-emeraldForest transition-colors">Sports Ground</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">A spacious playground and sports equipment supporting physical fitness, teamwork, athletics, and annual sports events.</p>
+                </div>
+
+                <!-- Card 5: Library & Reading Corner -->
+                <div class="reveal bg-white p-8 rounded-2xl border border-stone-200/80 shadow-soft hover:shadow-elevated hover:-translate-y-1.5 hover:border-goldAntique/50 transition-all duration-300 group">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emeraldForest flex items-center justify-center mb-6 group-hover:bg-emeraldForest group-hover:text-goldBright transition-colors duration-300">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-emeraldDeep mb-3 group-hover:text-emeraldForest transition-colors">Library &amp; Reading Corner</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">Curated storybooks, reference texts, and quiet reading spaces that cultivate vocabulary, imagination, and self-study habits.</p>
+                </div>
+
+                <!-- Card 6: Safe & Nurturing Environment -->
+                <div class="reveal bg-white p-8 rounded-2xl border border-stone-200/80 shadow-soft hover:shadow-elevated hover:-translate-y-1.5 hover:border-goldAntique/50 transition-all duration-300 group">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emeraldForest flex items-center justify-center mb-6 group-hover:bg-emeraldForest group-hover:text-goldBright transition-colors duration-300">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-emeraldDeep mb-3 group-hover:text-emeraldForest transition-colors">Safe &amp; Nurturing Environment</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">Clean drinking water, attentive supervision, and a welcoming campus culture where every child feels secure and encouraged.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <footer id="contact" class="bg-gray-900 text-white py-16 text-center border-t-4 border-green-600">
-        <div class="max-w-6xl mx-auto px-4">
-            <h4 class="text-4xl font-extrabold mb-3 text-white tracking-tight">Gautam Buddha <span class="text-green-500">School</span></h4>
-            <p class="text-lg text-gray-400 mb-8 font-medium">An Initiative by Megha Educational and Social Welfare Trust</p>
+    <!-- =========================================================
+         8. ADMISSIONS ROADMAP & PARENT FAQ
+    ========================================================== -->
+    <section id="admissions" class="py-20 sm:py-28 bg-white border-y border-stone-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
-            <div class="max-w-lg mx-auto bg-gray-800 p-8 rounded-2xl shadow-lg space-y-4 text-left border border-gray-700">
-                <div class="flex items-center space-x-4">
-                    <div class="bg-gray-700 p-3 rounded-full text-green-400">📍</div>
-                    <p class="text-gray-200"><strong>Address:</strong> Pakribarawan, Nawada District, Bihar - 805124</p>
+            <!-- 4-Step Admission Process -->
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-goldAntique">Session 2026–2027</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-emeraldDeep mt-3 mb-4">Admissions Roadmap</h2>
+                <p class="text-slate-600 text-base sm:text-lg">A transparent, parent-friendly four-step journey to welcoming your child to Gautam Buddha School.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-20 reveal">
+                <!-- Step 1 -->
+                <div class="relative bg-alabaster p-7 rounded-2xl border border-stone-200/80">
+                    <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-emeraldForest text-goldBright font-serif font-bold text-lg mb-5">01</span>
+                    <h3 class="font-serif text-xl font-bold text-emeraldDeep mb-2">Campus Visit &amp; Counselling</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Visit our Pakribarawan campus office to meet our admission coordinator and tour the classrooms.</p>
                 </div>
-                <div class="flex items-center space-x-4">
-                    <div class="bg-gray-700 p-3 rounded-full text-green-400">📞</div>
-                    <p class="text-gray-200"><strong>Phone:</strong> +91 98765 43210</p>
+                <!-- Step 2 -->
+                <div class="relative bg-alabaster p-7 rounded-2xl border border-stone-200/80">
+                    <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-emeraldForest text-goldBright font-serif font-bold text-lg mb-5">02</span>
+                    <h3 class="font-serif text-xl font-bold text-emeraldDeep mb-2">Student Interaction</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">A friendly, stress-free interaction to understand the student's current learning level and strengths.</p>
                 </div>
-                <div class="flex items-center space-x-4">
-                    <div class="bg-gray-700 p-3 rounded-full text-green-400">✉️</div>
-                    <p class="text-gray-200"><strong>Email:</strong> contact@gautambuddhaschool.org</p>
+                <!-- Step 3 -->
+                <div class="relative bg-alabaster p-7 rounded-2xl border border-stone-200/80">
+                    <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-emeraldForest text-goldBright font-serif font-bold text-lg mb-5">03</span>
+                    <h3 class="font-serif text-xl font-bold text-emeraldDeep mb-2">Document Submission</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Submit the completed admission form along with birth certificate, photographs, and transfer records.</p>
+                </div>
+                <!-- Step 4 -->
+                <div class="relative bg-alabaster p-7 rounded-2xl border border-stone-200/80">
+                    <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-emeraldForest text-goldBright font-serif font-bold text-lg mb-5">04</span>
+                    <h3 class="font-serif text-xl font-bold text-emeraldDeep mb-2">Enrollment Confirmation</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Complete fee formalities and receive your child's class schedule, book list, and welcome kit.</p>
                 </div>
             </div>
-            
-            <p class="text-sm text-gray-500 pt-10 mt-10 border-t border-gray-800">© 2026 Gautam Buddha School. All Rights Reserved. <br> Built with passion for rural education.</p>
+
+            <!-- Interactive Parent FAQ Accordion -->
+            <div class="max-w-3xl mx-auto reveal">
+                <div class="text-center mb-10">
+                    <h3 class="font-serif text-2xl sm:text-3xl font-bold text-emeraldDeep">Frequently Asked Questions</h3>
+                    <p class="text-sm text-slate-500 mt-2">Quick answers for prospective parents and guardians.</p>
+                </div>
+
+                <div class="space-y-3.5" id="faqAccordion">
+                    <!-- FAQ 1 -->
+                    <div class="faq-item bg-alabaster rounded-2xl border border-stone-200/80 overflow-hidden">
+                        <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex justify-between items-center gap-4 font-semibold text-emeraldDeep hover:text-emeraldForest transition-colors">
+                            <span>What are the regular school and office timings?</span>
+                            <svg class="faq-chevron w-5 h-5 text-goldAntique shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+                        </button>
+                        <div class="faq-content px-6 text-sm text-slate-600 leading-relaxed">
+                            <p class="pb-5">Regular classes and campus office hours operate Monday through Saturday from 8:00 AM to 2:00 PM. Seasonal timing adjustments are communicated in advance through student diaries and campus notices.</p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 2 -->
+                    <div class="faq-item bg-alabaster rounded-2xl border border-stone-200/80 overflow-hidden">
+                        <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex justify-between items-center gap-4 font-semibold text-emeraldDeep hover:text-emeraldForest transition-colors">
+                            <span>What documents are required for new admissions?</span>
+                            <svg class="faq-chevron w-5 h-5 text-goldAntique shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+                        </button>
+                        <div class="faq-content px-6 text-sm text-slate-600 leading-relaxed">
+                            <p class="pb-5">Parents need to submit a copy of the student's Birth Certificate, Aadhaar Card (student &amp; parent), 2 passport-size photographs, and a Transfer Certificate (TC) / previous report card for admissions into Class 2 and above.</p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 3 -->
+                    <div class="faq-item bg-alabaster rounded-2xl border border-stone-200/80 overflow-hidden">
+                        <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex justify-between items-center gap-4 font-semibold text-emeraldDeep hover:text-emeraldForest transition-colors">
+                            <span>What is the medium of instruction at Gautam Buddha School?</span>
+                            <svg class="faq-chevron w-5 h-5 text-goldAntique shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+                        </button>
+                        <div class="faq-content px-6 text-sm text-slate-600 leading-relaxed">
+                            <p class="pb-5">We emphasize strong English-medium instruction alongside Hindi language proficiency, ensuring students develop clear communication skills while staying grounded in local culture and academic fundamentals.</p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 4 -->
+                    <div class="faq-item bg-alabaster rounded-2xl border border-stone-200/80 overflow-hidden">
+                        <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex justify-between items-center gap-4 font-semibold text-emeraldDeep hover:text-emeraldForest transition-colors">
+                            <span>How does the school keep parents updated on student progress?</span>
+                            <svg class="faq-chevron w-5 h-5 text-goldAntique shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+                        </button>
+                        <div class="faq-content px-6 text-sm text-slate-600 leading-relaxed">
+                            <p class="pb-5">We maintain daily notebook/diary communication, conduct regular Parent-Teacher Meetings (PTMs), and share timely updates on assessments, attendance, and school events.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         9. CONTACT & INTERACTIVE ADMISSION ENQUIRY SECTION
+    ========================================================== -->
+    <section id="contact" class="py-20 sm:py-28 bg-alabaster">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-goldAntique">Get in Touch</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-emeraldDeep mt-3 mb-4">Admission Enquiry &amp; Campus Office</h2>
+                <p class="text-slate-600 text-base sm:text-lg">Have questions about admissions or campus visits? Reach out directly or send us an enquiry below.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch reveal">
+                
+                <!-- Left Column: Dark Emerald Institutional Contact Card -->
+                <div class="lg:col-span-5 bg-emeraldDeep text-white rounded-3xl p-8 sm:p-10 shadow-elevated border border-emerald-800 flex flex-col justify-between">
+                    <div>
+                        <span class="text-goldBright text-xs font-bold uppercase tracking-widest">Campus Office</span>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold mt-2 mb-3">Gautam Buddha School</h3>
+                        <p class="text-sm text-emerald-100/80 mb-8 leading-relaxed">An Initiative by Megha Educational and Social Welfare Trust</p>
+
+                        <div class="space-y-6">
+                            <!-- Address -->
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-emerald-900/80 border border-emerald-700/80 text-goldBright flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+                                </div>
+                                <div>
+                                    <p class="text-xs uppercase tracking-wider text-emerald-300 font-semibold">Address</p>
+                                    <p class="text-sm sm:text-base text-white mt-0.5">Pakribarawan, Nawada District, Bihar - 805124</p>
+                                    <a href="https://www.google.com/maps/search/?api=1&query=Gautam+Buddha+School+Pakribarawan+Nawada+Bihar+805124" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold text-goldBright hover:underline mt-1.5">
+                                        <span>Open in Google Maps</span>
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Phone -->
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-emerald-900/80 border border-emerald-700/80 text-goldBright flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+                                </div>
+                                <div>
+                                    <p class="text-xs uppercase tracking-wider text-emerald-300 font-semibold">Phone</p>
+                                    <a href="tel:+919876543210" class="text-sm sm:text-base text-white hover:text-goldBright transition-colors mt-0.5 block">+91 98765 43210</a>
+                                </div>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-emerald-900/80 border border-emerald-700/80 text-goldBright flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+                                </div>
+                                <div>
+                                    <p class="text-xs uppercase tracking-wider text-emerald-300 font-semibold">Email</p>
+                                    <a href="mailto:contact@gautambuddhaschool.org" class="text-sm sm:text-base text-white hover:text-goldBright transition-colors mt-0.5 block break-all">contact@gautambuddhaschool.org</a>
+                                </div>
+                            </div>
+
+                            <!-- Office Hours -->
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-emerald-900/80 border border-emerald-700/80 text-goldBright flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                </div>
+                                <div>
+                                    <p class="text-xs uppercase tracking-wider text-emerald-300 font-semibold">Campus Office Hours</p>
+                                    <p class="text-sm sm:text-base text-white mt-0.5">Mon – Sat: 8:00 AM – 2:00 PM</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Polished Admission Enquiry Form -->
+                <div class="lg:col-span-7 bg-white rounded-3xl p-8 sm:p-10 shadow-soft border border-stone-200/80">
+                    <h3 class="font-serif text-2xl font-bold text-emeraldDeep mb-2">Send an Admission Enquiry</h3>
+                    <p class="text-sm text-slate-500 mb-6">Fill in the details below and our admission desk will connect with you promptly.</p>
+
+                    <form id="enquiryForm" class="space-y-5" novalidate>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="parentName" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Parent / Guardian Name *</label>
+                                <input type="text" id="parentName" required placeholder="e.g., Rajesh Kumar" class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-alabaster/60 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldForest/30 focus:border-emeraldForest transition-all">
+                            </div>
+                            <div>
+                                <label for="studentName" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Student Name *</label>
+                                <input type="text" id="studentName" required placeholder="e.g., Aarav Kumar" class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-alabaster/60 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldForest/30 focus:border-emeraldForest transition-all">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="applyingClass" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Class Applying For *</label>
+                                <select id="applyingClass" required class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-alabaster/60 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldForest/30 focus:border-emeraldForest transition-all">
+                                    <option value="">Select Class</option>
+                                    <option value="Nursery / Pre-Primary">Nursery / Pre-Primary</option>
+                                    <option value="LKG / UKG">LKG / UKG</option>
+                                    <option value="Class 1 – 5 (Primary)">Class 1 – 5 (Primary)</option>
+                                    <option value="Class 6 – 8 (Middle)">Class 6 – 8 (Middle)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="phoneNumber" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Phone Number *</label>
+                                <input type="tel" id="phoneNumber" required placeholder="+91 98765 43210" class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-alabaster/60 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldForest/30 focus:border-emeraldForest transition-all">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="enquiryMessage" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Message (Optional)</label>
+                            <textarea id="enquiryMessage" rows="3" placeholder="Any specific questions regarding admission, timings, or facilities..." class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-alabaster/60 text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldForest/30 focus:border-emeraldForest transition-all"></textarea>
+                        </div>
+
+                        <!-- Validation Error Banner -->
+                        <div id="formError" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium"></div>
+
+                        <!-- Success State Banner -->
+                        <div id="formSuccess" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emeraldForest text-sm font-medium">
+                            <div class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-emeraldForest shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                <div>
+                                    <p class="font-bold">Enquiry Recorded Successfully!</p>
+                                    <p class="text-xs text-emerald-800/90 mt-1">Thank you for contacting Gautam Buddha School. You can also send these details directly via WhatsApp for an immediate response.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                            <button type="submit" class="flex-1 bg-emeraldForest hover:bg-emeraldDeep text-white font-semibold py-3.5 px-6 rounded-xl shadow-sm transition-all duration-300 flex items-center justify-center gap-2">
+                                <span>Submit Enquiry</span>
+                                <svg class="w-4 h-4 text-goldBright" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5"/></svg>
+                            </button>
+                            <button type="button" onclick="sendViaWhatsApp()" class="sm:w-auto bg-emerald-50 hover:bg-emerald-100 text-emeraldForest border border-emerald-200 font-semibold py-3.5 px-6 rounded-xl transition-all duration-300 flex items-center justify-center gap-2">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5.016l-1.406 5.141 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.094c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.672-3.109-1.344-5.125-4.484-5.281-4.688-.156-.203-1.266-1.688-1.266-3.219 0-1.531.797-2.281 1.078-2.594.281-.312.609-.391.812-.391.203 0 .406 0 .594.016.188.016.438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.156.328-.312.516-.156.188-.328.406-.469.547-.156.156-.312.328-.141.625.172.297.781 1.281 1.672 2.078 1.156 1.031 2.125 1.359 2.422 1.516.297.156.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.156.266.094 1.719.812 2.016.953.297.141.5.219.578.344.078.125.078.734-.172 1.438z"/></svg>
+                                <span>Send via WhatsApp</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         10. MULTI-COLUMN INSTITUTIONAL FOOTER
+    ========================================================== -->
+    <footer class="bg-emeraldDeep text-emerald-100/80 border-t-4 border-goldAntique">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+                <!-- Col 1: Brand -->
+                <div class="lg:col-span-2">
+                    <h4 class="font-serif text-2xl sm:text-3xl font-bold text-white tracking-tight">Gautam Buddha <span class="text-goldBright">School</span></h4>
+                    <p class="text-sm text-emerald-200/80 mt-3 max-w-md leading-relaxed">
+                        Empowering the children of Pakribarawan with strong academic foundations, digital literacy, and enduring moral values under the guidance of Megha Educational and Social Welfare Trust.
+                    </p>
+                </div>
+
+                <!-- Col 2: Quick Links -->
+                <div>
+                    <h5 class="text-xs font-bold uppercase tracking-widest text-goldBright mb-4">Quick Links</h5>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#home" class="hover:text-white transition-colors">Home</a></li>
+                        <li><a href="#about" class="hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="#academics" class="hover:text-white transition-colors">Academic Wings</a></li>
+                        <li><a href="#facilities" class="hover:text-white transition-colors">Campus Facilities</a></li>
+                        <li><a href="#admissions" class="hover:text-white transition-colors">Admissions &amp; FAQ</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Contact Summary -->
+                <div>
+                    <h5 class="text-xs font-bold uppercase tracking-widest text-goldBright mb-4">Contact</h5>
+                    <ul class="space-y-2.5 text-sm">
+                        <li>Pakribarawan, Nawada District, Bihar - 805124</li>
+                        <li><a href="tel:+919876543210" class="hover:text-white transition-colors">+91 98765 43210</a></li>
+                        <li><a href="mailto:contact@gautambuddhaschool.org" class="hover:text-white transition-colors break-all">contact@gautambuddhaschool.org</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-12 pt-8 border-t border-emerald-800/80 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-emerald-300/70 text-center sm:text-left">
+                <p>&copy; 2026 Gautam Buddha School. All Rights Reserved.</p>
+                <p>An Initiative by Megha Educational and Social Welfare Trust.</p>
+            </div>
         </div>
     </footer>
 
+    <!-- =========================================================
+         ADMISSION QUICK-APPLY MODAL
+    ========================================================== -->
+    <div id="applyModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-emeraldDeep/70 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-7 sm:p-9 shadow-2xl border border-stone-200 relative">
+            <button type="button" onclick="closeApplyModal()" aria-label="Close modal" class="absolute top-5 right-5 p-2 rounded-full text-slate-400 hover:text-emeraldDeep hover:bg-stone-100 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+
+            <span class="text-xs font-bold uppercase tracking-widest text-goldAntique">Session 2026–2027</span>
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-emeraldDeep mt-1 mb-2">Quick Admission Request</h3>
+            <p class="text-sm text-slate-500 mb-6">Leave your details and our campus office will call you back to schedule a visit.</p>
+
+            <form id="modalApplyForm" class="space-y-4">
+                <div>
+                    <label for="modalParent" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Parent Name *</label>
+                    <input type="text" id="modalParent" required placeholder="Enter parent/guardian name" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldForest/30 focus:border-emeraldForest">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="modalStudent" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Student Name *</label>
+                        <input type="text" id="modalStudent" required placeholder="Student's name" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldForest/30 focus:border-emeraldForest">
+                    </div>
+                    <div>
+                        <label for="modalClass" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Class *</label>
+                        <select id="modalClass" required class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldForest/30 focus:border-emeraldForest">
+                            <option value="">Select</option>
+                            <option value="Nursery / Pre-Primary">Nursery / Pre-Primary</option>
+                            <option value="LKG / UKG">LKG / UKG</option>
+                            <option value="Class 1 – 5">Class 1 – 5</option>
+                            <option value="Class 6 – 8">Class 6 – 8</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label for="modalPhone" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Mobile Number *</label>
+                    <input type="tel" id="modalPhone" required placeholder="+91 98765 43210" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldForest/30 focus:border-emeraldForest">
+                </div>
+
+                <div id="modalSuccess" class="hidden p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emeraldForest text-xs font-semibold">
+                    Thank you! Your admission callback request has been noted. Our Pakribarawan office will reach out shortly.
+                </div>
+
+                <button type="submit" class="w-full bg-emeraldForest hover:bg-emeraldDeep text-white font-semibold py-3.5 rounded-xl shadow-sm transition-colors">
+                    Request Admission Callback
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Floating Back-to-Top Button -->
+    <button id="backToTopBtn" type="button" aria-label="Back to top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full bg-emeraldForest hover:bg-emeraldDeep text-goldBright shadow-elevated border border-goldAntique/40 flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300 hover:-translate-y-1">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"/></svg>
+    </button>
+
+    <!-- =========================================================
+         VANILLA JAVASCRIPT: INTERACTIONS & ANIMATIONS
+    ========================================================== -->
+    <script>
+        /* ---------------------------------------------------------
+           1. MOBILE NAVIGATION DRAWER
+        ---------------------------------------------------------- */
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+        const mobileDrawer = document.getElementById('mobileDrawer');
+        const mobileDrawerBackdrop = document.getElementById('mobileDrawerBackdrop');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        function openMobileDrawer() {
+            mobileDrawerBackdrop.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                mobileDrawerBackdrop.classList.remove('opacity-0');
+                mobileDrawer.classList.remove('translate-x-full');
+            });
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMobileDrawer() {
+            mobileDrawerBackdrop.classList.add('opacity-0');
+            mobileDrawer.classList.add('translate-x-full');
+            setTimeout(() => {
+                mobileDrawerBackdrop.classList.add('hidden');
+                document.body.style.overflow = '';
+            }, 300);
+        }
+
+        mobileMenuBtn.addEventListener('click', openMobileDrawer);
+        closeDrawerBtn.addEventListener('click', closeMobileDrawer);
+        mobileDrawerBackdrop.addEventListener('click', closeMobileDrawer);
+        mobileNavLinks.forEach(link => link.addEventListener('click', closeMobileDrawer));
+
+        /* ---------------------------------------------------------
+           2. ACADEMIC WINGS TABBED SWITCHER
+        ---------------------------------------------------------- */
+        const academicData = {
+            foundational: {
+                tag: 'Ages 3 – 6 Years · Nursery to UKG',
+                title: 'Foundational & Pre-Primary Wing',
+                description: 'A joyful, activity-based introduction to school life that nurtures curiosity, phonics, early numeracy, and social confidence in a warm, caring classroom.',
+                highlights: [
+                    'Play-way & storytelling pedagogy',
+                    'Early English & Hindi language readiness',
+                    'Fine motor skills, art & sensory activities',
+                    'Good habits, sharing, and gentle discipline'
+                ]
+            },
+            primary: {
+                tag: 'Classes 1 to 5',
+                title: 'Primary Wing',
+                description: 'Building strong core fundamentals across Mathematics, English, Hindi, Environmental Studies, and basic Computer Literacy with regular notebook monitoring.',
+                highlights: [
+                    'Strong reading, writing & comprehension focus',
+                    'Conceptual Mathematics & logical thinking',
+                    'Hands-on introduction to the Computer Lab',
+                    'Regular assessments & parent feedback loops'
+                ]
+            },
+            middle: {
+                tag: 'Classes 6 to 8',
+                title: 'Middle Wing',
+                description: 'Preparing young learners for higher secondary success through structured Science, Mathematics, Social Studies, and practical digital skills.',
+                highlights: [
+                    'Analytical problem-solving & scientific inquiry',
+                    'Structured exam preparation & study discipline',
+                    'Practical computer applications & digital fluency',
+                    'Leadership, public speaking & moral values'
+                ]
+            },
+            cocurricular: {
+                tag: 'All Classes · Beyond Textbooks',
+                title: 'Holistic Co-Curriculars',
+                description: 'True growth extends beyond the classroom. We encourage every student to participate in sports, cultural celebrations, debates, and creative arts.',
+                highlights: [
+                    'Annual Sports Day & daily physical fitness',
+                    'Cultural programs, music & national celebrations',
+                    'Drawing, essay writing & quiz competitions',
+                    'Morning assemblies instilling values & confidence'
+                ]
+            }
+        };
+
+        const tabButtons = document.querySelectorAll('.academic-tab');
+        const tabContentEl = document.getElementById('academicTabContent');
+
+        function renderAcademicTab(key) {
+            const data = academicData[key];
+            if (!data) return;
+
+            tabContentEl.innerHTML = `
+                <div class="tab-panel grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7">
+                        <span class="inline-block text-xs font-bold uppercase tracking-widest text-goldAntique bg-amber-50 border border-amber-200/70 px-3.5 py-1 rounded-full mb-4">${data.tag}</span>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-emeraldDeep mb-4">${data.title}</h3>
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">${data.description}</p>
+                    </div>
+                    <div class="lg:col-span-5 bg-white p-6 rounded-2xl border border-stone-200/80 shadow-sm">
+                        <h4 class="text-xs font-bold uppercase tracking-widest text-emeraldForest mb-4">Key Learning Outcomes</h4>
+                        <ul class="space-y-3">
+                            ${data.highlights.map(item => `
+                                <li class="flex items-start gap-3 text-sm text-slate-700">
+                                    <svg class="w-5 h-5 text-goldAntique shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                    <span>${item}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                </div>
+            `;
+        }
+
+        tabButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabButtons.forEach(b => {
+                    b.setAttribute('aria-selected', 'false');
+                    b.classList.remove('bg-emeraldForest', 'text-white', 'shadow-sm');
+                    b.classList.add('bg-stone-100', 'text-slate-600');
+                });
+                btn.setAttribute('aria-selected', 'true');
+                btn.classList.remove('bg-stone-100', 'text-slate-600');
+                btn.classList.add('bg-emeraldForest', 'text-white', 'shadow-sm');
+                renderAcademicTab(btn.dataset.tab);
+            });
+        });
+
+        // Initialize default tab
+        renderAcademicTab('foundational');
+
+        /* ---------------------------------------------------------
+           3. FAQ ACCORDION
+        ---------------------------------------------------------- */
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const trigger = item.querySelector('.faq-trigger');
+            trigger.addEventListener('click', () => {
+                const isOpen = item.classList.contains('open');
+                faqItems.forEach(i => i.classList.remove('open'));
+                if (!isOpen) item.classList.add('open');
+            });
+        });
+
+        /* ---------------------------------------------------------
+           4. ADMISSION ENQUIRY FORM & WHATSAPP INTEGRATION
+        ---------------------------------------------------------- */
+        const enquiryForm = document.getElementById('enquiryForm');
+        const formError = document.getElementById('formError');
+        const formSuccess = document.getElementById('formSuccess');
+
+        enquiryForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            formError.classList.add('hidden');
+            formSuccess.classList.add('hidden');
+
+            const parentName = document.getElementById('parentName').value.trim();
+            const studentName = document.getElementById('studentName').value.trim();
+            const applyingClass = document.getElementById('applyingClass').value.trim();
+            const phoneNumber = document.getElementById('phoneNumber').value.trim();
+
+            if (!parentName || !studentName || !applyingClass || !phoneNumber) {
+                formError.textContent = 'Please fill in all required fields (Parent Name, Student Name, Class, and Phone Number).';
+                formError.classList.remove('hidden');
+                return;
+            }
+
+            formSuccess.classList.remove('hidden');
+        });
+
+        function sendViaWhatsApp() {
+            const parentName = document.getElementById('parentName').value.trim() || 'Parent';
+            const studentName = document.getElementById('studentName').value.trim() || 'Student';
+            const applyingClass = document.getElementById('applyingClass').value.trim() || 'Not specified';
+            const phoneNumber = document.getElementById('phoneNumber').value.trim() || 'Not provided';
+            const message = document.getElementById('enquiryMessage').value.trim();
+
+            const text = `Hello Gautam Buddha School,%0A*Admission Enquiry (2026-27)*%0A• Parent Name: ${encodeURIComponent(parentName)}%0A• Student Name: ${encodeURIComponent(studentName)}%0A• Class Applying For: ${encodeURIComponent(applyingClass)}%0A• Phone: ${encodeURIComponent(phoneNumber)}${message ? `%0A• Message: ${encodeURIComponent(message)}` : ''}`;
+
+            window.open(`https://wa.me/919876543210?text=${text}`, '_blank', 'noopener,noreferrer');
+        }
+
+        /* ---------------------------------------------------------
+           5. QUICK-APPLY MODAL
+        ---------------------------------------------------------- */
+        const applyModal = document.getElementById('applyModal');
+        const modalApplyForm = document.getElementById('modalApplyForm');
+        const modalSuccess = document.getElementById('modalSuccess');
+
+        function openApplyModal() {
+            applyModal.classList.remove('hidden');
+            applyModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeApplyModal() {
+            applyModal.classList.add('hidden');
+            applyModal.classList.remove('flex');
+            document.body.style.overflow = '';
+            modalSuccess.classList.add('hidden');
+        }
+
+        applyModal.addEventListener('click', (e) => {
+            if (e.target === applyModal) closeApplyModal();
+        });
+
+        modalApplyForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            modalSuccess.classList.remove('hidden');
+            modalApplyForm.reset();
+        });
+
+        /* ---------------------------------------------------------
+           6. SCROLL-REVEAL & BACK-TO-TOP BUTTON
+        ---------------------------------------------------------- */
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        const backToTopBtn = document.getElementById('backToTopBtn');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 450) {
+                backToTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+            } else {
+                backToTopBtn.classList.add('opacity-0', 'pointer-events-none');
+            }
+        });
+    </script>
 </body>
 </html>
